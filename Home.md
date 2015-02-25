@@ -1,6 +1,6 @@
 Welcome to the imageterrier wiki!
 
-![ImageTerrier Logo](http://www.imageterrier.org/imageterrier.png)
+![ImageTerrier Logo](http://www.imageterrier.org/images/imageterrier.png)
 
 ImageTerrier is an open-source, scalable, high-performance search engine platform for content-based image retrieval applications. The ImageTerrier platform provides a comprehensive test-bed for experimenting with image retrieval techniques. 
 
