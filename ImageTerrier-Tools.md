@@ -16,21 +16,20 @@ On this page we provide an end to end example using the [OpenIMAJ FlickrCrawler 
 
 More extensive instructions for the [OpenIMAJ FlickrCrawler Tool](http://bit.ly/OIMJFCR) can be found on the [OpenIMAJ wiki](http://openimaj.org/wiki). In this example we simply show our settings. The following configuration file is used to perfomr a Flickr crawl.
 
-~~~~
-:::java
+```java
 crawler {
 	apikey="<key>",secret="<secret>"
 	outputdir="highfield" 
 	queryparams {woeId="43761"}
 	images {targetSize=["large", "original", "medium"]} 
 }
-~~~~
+```
 
 With these crawler settings we ask flickr for a set of images at the *where on earth ID* (woe_id) for highfield, Southampton, UK. Save this in a file called hampshire.config and call the tool using: 
 
-~~~~
+```groovy
 groovy FlickrCrawler.groovy hampshire.config
-~~~~
+```
 
 This results in roughly 3000 images generated in a directory called highfield. Once the set has been downloaded you are ready to construct an ImageTerrier index
 
@@ -40,19 +39,17 @@ This tool allows specification of:  extracted feature type, generated codebook t
 
 To generate this index use the following command:
 
-~~~~
-:::bash
+```bash
 imageterrier-indexer -o idx -qt RANDOM -p BYTE -k 100000 -t POSITION -pm SPATIAL_SCALE_ORI -nb 8,8,8,8 -mins 0.0,0.0,0.0,-3.14157 -maxs 1000.0,1000.0,150.0,3.14157 highfield
-~~~~
+```
 
 ## ImageTerrier searcher
 
 Once the index and codebook are generated the directory of images is now searchable. The imageterrier-searcher tool can be used to search indexes with images. The tool provides a useful command line interface for multiple queries, but in this example a single query image is used and 10 results are requested. Furthermore a geometric consistency constraint is specified which guarantees matched terms in two images must have orientation consistency between them.
 
-~~~~
-:::bash
+```bash
 imageterrier-searcher -i idx -q query.jpg -dr -l 10 -sm CONSISTENT_ORIENTATION
-~~~~
+```
 
 This results in
 ![](https://sourceforge.net/p/imageterrier/wiki/ImageTerrier%20Tools/attachment/hampshireImageSearchResult.png)
